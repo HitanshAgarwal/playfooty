@@ -1,6 +1,7 @@
 from flask import Blueprint, request, jsonify
 from middleware.auth import token_required, role_required
 from database.db import Database
+from werkzeug.security import generate_password_hash, check_password_hash
 
 users_bp = Blueprint('users', __name__)
 
@@ -108,6 +109,52 @@ def delete_user(current_user, user_id):
         db.disconnect()
 
         return jsonify({'message': 'User deleted successfully'}), 200
+
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+@users_bp.route('/<int:user_id>/password', methods=['PUT'])
+@token_required
+def update_password(current_user, user_id):
+    """Update user password"""
+    try:
+        # Users can only update their own password unless they're admin
+        if current_user['user_id'] != user_id and current_user['user_role'] != 'Admin':
+            return jsonify({'error': 'Unauthorized'}), 403
+
+        data = request.get_json()
+
+        # Validate required fields
+        if not data.get('current_password') or not data.get('new_password'):
+            return jsonify({'error': 'Current password and new password are required'}), 400
+
+        # Validate new password length
+        if len(data['new_password']) < 6:
+            return jsonify({'error': 'New password must be at least 6 characters'}), 400
+
+        db = Database()
+        db.connect()
+
+        # Get current password hash
+        query = "SELECT password_hash FROM Users WHERE user_id = %s"
+        user = db.fetch_one(query, (user_id,))
+
+        if not user:
+            db.disconnect()
+            return jsonify({'error': 'User not found'}), 404
+
+        # Verify current password
+        if not check_password_hash(user['password_hash'], data['current_password']):
+            db.disconnect()
+            return jsonify({'error': 'Current password is incorrect'}), 400
+
+        # Update password
+        new_password_hash = generate_password_hash(data['new_password'])
+        update_query = "UPDATE Users SET password_hash = %s WHERE user_id = %s"
+        db.execute_query(update_query, (new_password_hash, user_id))
+        db.disconnect()
+
+        return jsonify({'message': 'Password updated successfully'}), 200
 
     except Exception as e:
         return jsonify({'error': str(e)}), 500

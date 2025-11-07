@@ -34,15 +34,15 @@ INSERT INTO Seasons (season_name, start_date, end_date, status) VALUES
 
 -- Insert Premier League teams
 INSERT INTO Teams (team_name, logo_url, contact_email, contact_phone, manager_id, season_id) VALUES
-('Manchester City', 'https://via.placeholder.com/150/0080FF/FFFFFF?text=MCFC', 'city@playfooty.com', '1111111111', 3, 1),
-('Liverpool FC', 'https://via.placeholder.com/150/C8102E/FFFFFF?text=LFC', 'liverpool@playfooty.com', '2222222222', 4, 1),
-('Arsenal FC', 'https://via.placeholder.com/150/EF0107/FFFFFF?text=AFC', 'arsenal@playfooty.com', '3333333333', 5, 1);
+('Manchester City', 'https://share.google/images/ruuYxrL0oeBZCFmML', 'city@playfooty.com', '1111111111', 3, 1),
+('Liverpool FC', 'https://share.google/images/y1mXa0NC0gWFpQfxe', 'liverpool@playfooty.com', '2222222222', 4, 1),
+('Arsenal FC', 'https://share.google/images/yKJ2nvWhBqbUgSJAp', 'arsenal@playfooty.com', '3333333333', 5, 1);
 
 -- Insert La Liga teams
 INSERT INTO Teams (team_name, logo_url, contact_email, contact_phone, manager_id, season_id) VALUES
-('Real Madrid', 'https://via.placeholder.com/150/FFFFFF/000000?text=RMA', 'realmadrid@playfooty.com', '4444444444', 6, 2),
-('FC Barcelona', 'https://via.placeholder.com/150/A50044/FFFF00?text=FCB', 'barcelona@playfooty.com', '5555555555', 7, 2),
-('Atletico Madrid', 'https://via.placeholder.com/150/CB3524/FFFFFF?text=ATM', 'atletico@playfooty.com', '6666666666', 8, 2);
+('Real Madrid', 'https://share.google/images/ETFCccDt050q9SHz9', 'realmadrid@playfooty.com', '4444444444', 6, 2),
+('FC Barcelona', 'https://share.google/images/vz7BZ8v6IvnTHKhtL', 'barcelona@playfooty.com', '5555555555', 7, 2),
+('Atletico Madrid', 'https://share.google/ViqlRZF9cPMENCnZb', 'atletico@playfooty.com', '6666666666', 8, 2);
 
 -- Insert Players for Manchester City
 INSERT INTO Players (player_name, date_of_birth, position, jersey_number, team_id, status) VALUES
