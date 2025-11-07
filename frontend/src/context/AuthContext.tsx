@@ -16,6 +16,7 @@ interface AuthContextType {
   login: (username: string, password: string) => Promise<{ success: boolean; error?: string }>
   register: (userData: any) => Promise<{ success: boolean; error?: string }>
   logout: () => void
+  updateUser: (userData: Partial<User>) => void
   isAuthenticated: boolean
 }
 
@@ -99,6 +100,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     delete axios.defaults.headers.common['Authorization']
   }
 
+  const updateUser = (userData: Partial<User>) => {
+    if (user) {
+      setUser({ ...user, ...userData })
+    }
+  }
+
   const value = {
     user,
     token,
@@ -106,6 +113,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     login,
     register,
     logout,
+    updateUser,
     isAuthenticated: !!user
   }
 

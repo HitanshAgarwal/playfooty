@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python run_migration.py)"
+      "Bash(python run_migration.py)",
+      "Bash(find /Users/aech/Developer/playfooty/backend -name \"*.sql\" -exec grep -l -i \"trigger\\|procedure\\|function\" {} ;)"
     ],
     "deny": [],
     "ask": []

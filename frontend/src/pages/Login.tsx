@@ -95,16 +95,6 @@ const Login = () => {
             </Link>
           </div>
         </form>
-
-        <div className="mt-6 p-4 bg-blue-50 rounded-md">
-          <p className="text-sm text-gray-700 font-semibold mb-2">Demo Credentials:</p>
-          <ul className="text-xs text-gray-600 space-y-1">
-            <li>Admin: <code>admin</code> / <code>password</code></li>
-            <li>Organizer: <code>organizer1</code> / <code>password</code></li>
-            <li>Manager: <code>manager1</code> / <code>password</code></li>
-            <li>Referee: <code>referee1</code> / <code>password</code></li>
-          </ul>
-        </div>
       </div>
     </div>
   )

@@ -190,14 +190,6 @@ const Standings = () => {
       {standings.length > 0 && (
         <div className="bg-white shadow rounded-lg p-4">
           <div className="flex flex-wrap gap-6 text-sm">
-            <div className="flex items-center">
-              <div className="w-4 h-4 bg-green-50 border border-green-200 mr-2"></div>
-              <span className="text-gray-600">Top 3 (Promotion/Championship zone)</span>
-            </div>
-            <div className="flex items-center">
-              <div className="w-4 h-4 bg-red-50 border border-red-200 mr-2"></div>
-              <span className="text-gray-600">Bottom 3 (Relegation zone)</span>
-            </div>
           </div>
           <div className="mt-4 text-xs text-gray-500">
             <p>MP: Matches Played | W: Wins | D: Draws | L: Losses</p>
